@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NileFresh · Project Scope · Team 1</title>
+<link rel="stylesheet" href="style.css">
+<!--INLINE_CSS-->
+</head>
+<body>
+<div id="sky"></div><div id="sky-dark"></div>
+<canvas id="stage"></canvas>
+<div id="labels"></div>
+<div id="vignette"></div>
+
+<header id="top">
+  <div class="brand"><span id="uniLogoSlot"></span><div><strong id="uniName"></strong><small id="uniSub"></small></div></div>
+  <div class="course"><span><span class="logo"><i></i><b></b></span><span id="courseLine"></span></span><span id="counter">1 / 1</span></div>
+</header>
+
+<section id="hero"></section>
+
+<aside id="panel">
+  <div class="p-head"><span class="chip"><i id="pNum">1</i><b id="pName">Mark</b><em id="pCode"></em></span><span class="kicker" id="pKicker"></span></div>
+  <h1 id="pTitle"></h1>
+  <div class="content" id="pBody"></div>
+</aside>
+
+<div id="handoff"><div class="ho-in"><i id="hoNum">02</i><div><small id="hoSec"></small><b id="hoName"></b><em id="hoCode"></em></div></div></div>
+
+<footer id="bottom">
+  <div id="progress"></div>
+  <div class="nav"><button id="prev" title="Previous (←)">‹</button><button id="next" title="Next (→)">›</button></div>
+</footer>
+
+<div id="notes"><b>Speaker note</b><span id="notesText"></span></div>
+<div id="help">
+  <h3>Controls</h3>
+  <p><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd> next · <kbd>←</kbd> <kbd>PgUp</kbd> back</p>
+  <p><kbd>1</kbd>–<kbd>8</kbd> jump to presenter · <kbd>Home</kbd> / <kbd>End</kbd></p>
+  <p><kbd>F</kbd> full screen · <kbd>H</kbd> hide panel (3D only) · <kbd>L</kbd> labels</p>
+  <p><kbd>N</kbd> speaker note · drag the 3D to look around · scroll to zoom</p>
+  <p><kbd>P</kbd> picture quality (lower it if the laptop is slow)</p>
+  <p class="dim">Press <kbd>?</kbd> to close</p>
+</div>
+<div id="loading"><div class="ld-logo"><i></i><b></b></div><span>Building the factory…</span></div>
+
+<script src="../vendor/three.min.js"></script>
+<!--INLINE_THREE-->
+<script src="slides.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+<!--INLINE_APP-->
+</body>
+</html>

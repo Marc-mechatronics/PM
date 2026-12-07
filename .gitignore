@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+# The course scope PDF is the team's own document; not published by default.
+Project Scope*.pdf
