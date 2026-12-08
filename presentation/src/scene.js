@@ -306,13 +306,13 @@
 
   function buildSite() {
     // plot ground, roads, fence
-    box(230, 0.08, 152, MAT.concrete, 0, 0, 0, null, false);
+    box(230, 0.04, 152, MAT.concrete, 0, -0.02, 0, null, false);   // top at y=0.02: must stay below the factory floors (top 0.08), or the floor z-fights
     const asph = MAT.asphalt;
-    box(60, 0.05, 64, asph, -80, 0.08, -44, null, false);      // truck yard NW
-    box(220, 0.05, 12, asph, 0, 0.08, 38, null, false);        // south road
-    box(12, 0.05, 110, asph, 106, 0.08, -10, null, false);     // east road
+    box(60, 0.05, 64, asph, -80, 0.03, -44, null, false);      // truck yard NW
+    box(220, 0.05, 12, asph, 0, 0.03, 38, null, false);        // south road
+    box(12, 0.05, 110, asph, 106, 0.03, -10, null, false);     // east road
     box(14, 0.05, 115, asph, -85, 0.08, 133, null, false);     // access road to highway
-    box(50, 0.05, 24, asph, -85, 0.08, 60, null, false);       // parking
+    box(50, 0.05, 24, asph, -85, 0.03, 60, null, false);       // parking
     box(1200, 0.05, 22, asph, 0, 0.06, 190, null, false);      // highway
     // lane marks on highway
     const lm = basic(0xf2f2f2);
@@ -642,8 +642,8 @@
     };
     Object.entries(Z).forEach(([id, [x0, x1, z0, z1, c]]) => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0 - 0.6, z1 - z0 - 0.6), basic(c, { transparent: true, opacity: 0, depthWrite: false }));
-      m.rotation.x = -PI / 2; m.position.set((x0 + x1) / 2, id === 'z6' ? 9.3 : 0.1, (z0 + z1) / 2); scene.add(m);
-      const edge = ribbon([[x0 + 0.3, z0 + 0.3], [x1 - 0.3, z0 + 0.3], [x1 - 0.3, z1 - 0.3], [x0 + 0.3, z1 - 0.3]], 0.35, id === 'z6' ? 9.35 : 0.12, basic(c, { transparent: true, opacity: 0, depthWrite: false }), 1, true);
+      m.rotation.x = -PI / 2; m.position.set((x0 + x1) / 2, id === 'z6' ? 9.3 : 0.2, (z0 + z1) / 2); scene.add(m);
+      const edge = ribbon([[x0 + 0.3, z0 + 0.3], [x1 - 0.3, z0 + 0.3], [x1 - 0.3, z1 - 0.3], [x0 + 0.3, z1 - 0.3]], 0.35, id === 'z6' ? 9.35 : 0.22, basic(c, { transparent: true, opacity: 0, depthWrite: false }), 1, true);
       fx.zoneDecals[id] = { m, edge, cur: 0 };
     });
     addLabel('z1', V(-40, 1.5, 24), '1 · Intake', 'zone z1');
@@ -704,11 +704,11 @@
     helix(28, -25); helix(28, 5); helix(28, 21);
     // reserved 4th filler
     const f4m = basic(SIGNAL, { transparent: true, opacity: 0.12, depthWrite: false });
-    const f4 = new THREE.Mesh(new THREE.PlaneGeometry(9, 5), f4m); f4.rotation.x = -PI / 2; f4.position.set(18, 0.14, -10); scene.add(f4);
+    const f4 = new THREE.Mesh(new THREE.PlaneGeometry(9, 5), f4m); f4.rotation.x = -PI / 2; f4.position.set(18, 0.28, -10); scene.add(f4);
     const pts = []; const x0 = 13.5, x1 = 22.5, z0 = -12.5, z1 = -7.5;
     [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]].forEach(([a, b, c, d]) => { const n = 12; for (let i = 0; i < n; i += 2) pts.push([lerp(a, c, i / n), lerp(b, d, i / n), lerp(a, c, (i + 1) / n), lerp(b, d, (i + 1) / n)]); });
     const dm = basic(SIGNAL, { transparent: true, opacity: 0.6 });
-    pts.forEach(([a, b, c, d]) => { const l = Math.hypot(c - a, d - b); const m = box(l, 0.06, 0.25, dm, (a + c) / 2, 0.12, (b + d) / 2, null, false); m.rotation.y = -Math.atan2(d - b, c - a); });
+    pts.forEach(([a, b, c, d]) => { const l = Math.hypot(c - a, d - b); const m = box(l, 0.06, 0.25, dm, (a + c) / 2, 0.26, (b + d) / 2, null, false); m.rotation.y = -Math.atan2(d - b, c - a); });
     const ghost = box(6, 4.6, 3, basic(SIGNAL, { transparent: true, opacity: 0.0, depthWrite: false, wireframe: true }), 18, 0, -10, null, false);
     fx.f4 = { plane: f4m, dash: dm, ghost: ghost.material };
 
