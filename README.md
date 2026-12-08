@@ -1,7 +1,7 @@
 # NileFresh · Project Scope presentation
 
 Team 1 (Scope) · Project Management · Helwan National University.
-A cinematic 3D walk through the NileFresh UHT milk and juice plant (Three.js), 33 slides, 8 presenters.
+A cinematic 3D walk through the NileFresh UHT milk and juice plant (Three.js), 33 slides, 7 presenters.
 
 ## View it
 - **Online:** the Streamlit app (see the repo's About link).

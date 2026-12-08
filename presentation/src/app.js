@@ -1,7 +1,7 @@
 /* NileFresh · presentation controller */
 (function () {
   const BRAND = '#2CBFB7';                // Nile Teal: same value as --brand in style.css
-  const COLORS = Array(8).fill(BRAND);    // one brand colour for every presenter
+  const COLORS = Array(12).fill(BRAND);    // one brand colour for every presenter
   const S = window.SLIDES, T = window.TEAM, C = window.COURSE, SEC = window.SECTIONS;
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
@@ -152,7 +152,7 @@
     else if (k === 'l' || k === 'L') document.body.classList.toggle('nolabels');
     else if (k === 'n' || k === 'N') document.body.classList.toggle('shownotes');
     else if (k === '?' || k === '/') document.body.classList.toggle('showhelp');
-    else if (/^[1-8]$/.test(k)) go(S.findIndex((s) => s.p === +k - 1));
+    else if (/^[1-7]$/.test(k)) go(S.findIndex((s) => s.p === +k - 1));
     else if (k === '0') go(0);
   });
   window.addEventListener('resize', () => { if (cur >= 0 && !S[cur].hero) fitPanel(); updateOffset(); });

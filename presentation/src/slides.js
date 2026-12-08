@@ -2,7 +2,7 @@
    NileFresh · Team 1 (Scope) · slide content
    -------------------------------------------------------------------------
    EDIT THE TEAM LIST BELOW: put each presenter's name and code.
-   Order = speaking order. Marc is presenter 1.
+   Order = speaking order. Marc is presenter 1 and also closes the deck (WBS, stakeholders, risks, handoff).
 
    Slides are written to be READ FROM THE BACK OF A ROOM: few words, big text.
    The detail that does not fit on screen is in each slide's `notes`
@@ -16,7 +16,6 @@ window.TEAM = [
   { name: 'Ahmed Emad Eldin Mohamed',    code: '922240024' },
   { name: 'Ahmed Abdelfattah Sayed',     code: '922240020' },
   { name: 'Ahmed Osama Ahmed',           code: '922240006' },
-  { name: 'Presenter 8',                 code: '' },
 ];
 
 window.COURSE = {
@@ -28,8 +27,8 @@ window.COURSE = {
 
 /* Section names shown in the progress bar (one per presenter). */
 window.SECTIONS = [
-  'Project & location', 'Scope & capacity', 'Production line', 'Zones 1–3',
-  'Zones 4–6 & control', 'Site & area', 'Scope statement', 'WBS & handoff',
+  'Project, WBS & wrap-up', 'Scope & capacity', 'Production line', 'Zones 1–3',
+  'Zones 4–6 & control', 'Site & area', 'Scope statement',
 ];
 
 const LEC = (src, text) => `<div class="lec"><span class="lec-h">Lecture · ${src}</span><span class="lec-t">${text}</span></div>`;
@@ -597,12 +596,12 @@ window.SLIDES = [
     <div><b>Dec. 16 / 2022</b><span>traceability → MES</span></div>
   </div>
   `,
-  notes: 'Without step 8 we cannot sell a single carton (goal 5). Authorities: 1 zone / investment authority; 2 our engineering office; 3 city / governorate; 4 EEAA, Law 4 / 1994; 5 Civil Protection; 6 IDA, Law 15 / 2017; 7 site authority; 8 NFSA; 9 utility companies. Typical order; the authorities may change it, and Team 2 sets the duration of each step. Step 9 is our own addition. Built by WBS 3.1-3.7 to give D2. Hand over to presenter 8.',
+  notes: 'Without step 8 we cannot sell a single carton (goal 5). Authorities: 1 zone / investment authority; 2 our engineering office; 3 city / governorate; 4 EEAA, Law 4 / 1994; 5 Civil Protection; 6 IDA, Law 15 / 2017; 7 site authority; 8 NFSA; 9 utility companies. Typical order; the authorities may change it, and Team 2 sets the duration of each step. Step 9 is our own addition. Built by WBS 3.1-3.7 to give D2. Hand over to Marc, who comes back for the WBS, stakeholders, risks and the wrap-up.',
 },
 
 /* ================================================= 8 · WBS, STAKEHOLDERS, RISKS, HANDOFF */
 {
-  id: 'p8a', p: 7, kicker: 'Work Breakdown Structure', wide: true,
+  id: 'p8a', p: 0, kicker: 'Work Breakdown Structure', wide: true,
   title: '10 tasks · <em>40 work packages</em>',
   cam: { p: [-70, 300, 250], t: [0, 0, 0] },
   labels: [],
@@ -627,7 +626,7 @@ window.SLIDES = [
   notes: 'Tasks 6 to 9 (highlighted) are the machinery work. Every package has an output we can check. Lecture 1: Program, Project, Task, Work package, Work unit; our WBS follows project, task, work package. Packages: 1 = 1.1 scope baseline, 1.2 reports, 1.3 change control. 2 = 2.1 P&IDs, 2.2 layout, 2.3 electrical, 2.4 building, 2.5 area plan. 3 = 3.1 land to 3.7 utilities. 4 = 4.1 Tetra Pak, 4.2 robot & AGVs, 4.3 utilities, 4.4 shipping. 5 = 5.1 civil works, 5.2 utility installation. 6 = 6.1 intake, 6.2 processing, 6.3 aseptic & CIP. 7 = 7.1 FAT, 7.2 install F1-F3, 7.3 caps, straws, accumulators. 8 = 8.1 packers, 8.2 robot cell & safety, 8.3 programming, 8.4 AGVs. 9 = 9.1 panels, 9.2 PLC, 9.3 SCADA/MES, 9.4 I/O & safety tests. 10 = 10.1 SAT, 10.2 trials, 10.3 72-h test, 10.4 training, 10.5 handover. The WBS is also the basis for estimating, staffing, risk and network diagrams.',
 },
 {
-  id: 'p8b', p: 7, kicker: 'Stakeholders',
+  id: 'p8b', p: 0, kicker: 'Stakeholders',
   title: 'Four parties, four <em>definitions of success</em>',
   cam: { p: [110, 42, 210], t: [-10, 4, 30] },
   labels: ['s_admin', 's_gate'],
@@ -643,7 +642,7 @@ window.SLIDES = [
   notes: 'These four groups are the four stakeholder types from Lecture 1: client, parent organization, project team and the public. The public includes consumers, workers and neighbours (jobs, no pollution).',
 },
 {
-  id: 'p8c', p: 7, kicker: 'Top risks',
+  id: 'p8c', p: 0, kicker: 'Top risks',
   title: 'Five risks, and <em>scope creep</em> is one of them',
   cam: { p: [58, 14, 16], t: [44, 1.5, 1] }, xray: 1, zone: 'z5',
   labels: ['i_robot'],
@@ -663,7 +662,7 @@ window.SLIDES = [
   notes: 'Scope creep is the risk our team owns directly. Effects: late fillers slip the whole project (late-delivery penalty in the contract); a late food licence means we cannot sell; exchange rate makes imported machines cost more; poor integration means the line misses speed; scope creep means more time and cost (new products).',
 },
 {
-  id: 'p8d', p: 7, kicker: 'Handoff', wide: true,
+  id: 'p8d', p: 0, kicker: 'Handoff', wide: true,
   title: 'Our scope is the <em>baseline</em> for every team after us',
   cam: { p: [330, 220, -250], t: [0, 0, 0] }, orbit: 0.03,
   labels: [],
@@ -678,7 +677,7 @@ window.SLIDES = [
   <div class="rulebar">Do not change the scope: <b>send changes to Team 1.</b></div>
   ${LEC('Scope Management', 'The <b>scope baseline</b> = scope statement + WBS + WBS dictionary.')}
   `,
-  notes: 'Close the content and hand back to Marc, or go straight to the thank-you slide. What each team gets and builds: T2 gets 40 work packages, an 18-month target and long-lead machines, and builds durations, dependencies, network diagram, critical path, Gantt. T3 gets the machine list, area plan, operating needs and land price, and builds cost per package, budget and reserve, S-curve, earned value. T4 gets capacity, 40 machines and 20 h/day, and checks land size, staff per shift, suppliers, levelling. T5 gets product specs, D1 to D10 and regulators, and builds the quality plan, HACCP, test plans, audits. Each team starts from Part A.',
+  notes: 'Close the content, then go to the thank-you slide. What each team gets and builds: T2 gets 40 work packages, an 18-month target and long-lead machines, and builds durations, dependencies, network diagram, critical path, Gantt. T3 gets the machine list, area plan, operating needs and land price, and builds cost per package, budget and reserve, S-curve, earned value. T4 gets capacity, 40 machines and 20 h/day, and checks land size, staff per shift, suppliers, levelling. T5 gets product specs, D1 to D10 and regulators, and builds the quality plan, HACCP, test plans, audits. Each team starts from Part A.',
 },
 
 /* ------------------------------------------------------------------ CLOSING */
