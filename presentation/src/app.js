@@ -11,13 +11,16 @@
   $('uniName').textContent = C.university; $('uniSub').textContent = `${C.subject} · ${C.doctor}`;
   const LOGO = window.UNI_LOGO || '';
   if (LOGO) $('uniLogoSlot').innerHTML = `<img class="uni-logo" alt="${C.university}" src="${LOGO}">`;
+  /* still mode (#N,still): no animations, used to export the PDF / video frames */
+  const STILL = /still/.test(location.href);
+  if (STILL) document.body.classList.add('still');
   if (/nogl/.test(location.href)) Object.assign(window.SCENE, { init() {}, goTo() {}, setLabels() {}, setViewOffset() {}, setQuality() {} });
 
   /* progress bar */
   const prog = $('progress');
   const segs = T.map((m, i) => {
     const d = document.createElement('div'); d.className = 'seg'; d.style.setProperty('--c', COLORS[i]);
-    d.innerHTML = `<div class="bar"><i></i></div><div class="nm"><b>${i + 1} · ${m.name}</b><span>${SEC[i]}</span></div>`;
+    d.innerHTML = `<div class="bar"><i></i></div><div class="nm"><b>${i + 1}<em class="nmn"> · ${m.name}</em></b><span>${SEC[i]}</span></div>`;
     d.onclick = () => go(S.findIndex((s) => s.p === i));
     prog.appendChild(d); return d;
   });
@@ -87,7 +90,7 @@
     const ac = BRAND;
     root.style.setProperty('--ac', ac); root.style.setProperty('--ac2', ac + '2e');
     $('counter').textContent = `${i + 1} / ${S.length}`;
-    history.replaceState(null, '', '#' + (i + 1));
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { /* not allowed inside an embedded iframe (e.g. Streamlit): fine */ }
 
     const hero = $('hero'), panel = $('panel');
     if (s.hero) {
@@ -107,8 +110,8 @@
       $('pBody').querySelectorAll('.chain span').forEach((el, k) => el.style.setProperty('--i', k));
       requestAnimationFrame(() => { fitPanel(); setTimeout(fitPanel, 750); });
       $('pBody').querySelectorAll('[data-count]').forEach((el) => { el.dataset.final = el.textContent; });
-      $('pBody').querySelectorAll('[data-count]').forEach(countUp);
-      const hrs = $('hrs'); if (hrs) { const t0 = performance.now(); const tick = (now) => { const k = Math.min(1, (now - t0 - 400) / 3000); hrs.textContent = Math.max(0, Math.round(72 * Math.max(0, k))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+      if (!STILL) $('pBody').querySelectorAll('[data-count]').forEach(countUp);
+      const hrs = $('hrs'); if (hrs && !STILL) { const t0 = performance.now(); const tick = (now) => { const k = Math.min(1, (now - t0 - 400) / 3000); hrs.textContent = Math.max(0, Math.round(72 * Math.max(0, k))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
       // handoff card when a new presenter starts (going forward)
       if (!instant && prev && prev.p !== s.p && S.indexOf(prev) < i) handoff(s.p);
     }
@@ -155,9 +158,14 @@
   window.addEventListener('resize', () => { if (cur >= 0 && !S[cur].hero) fitPanel(); updateOffset(); });
 
   /* boot */
-  SCENE.init($('stage'), $('labels'));
+  // Never leave the loading screen stuck: if the 3D cannot start (no WebGL, blocked iframe...), the slides still work.
+  try { SCENE.init($('stage'), $('labels')); }
+  catch (e) {
+    console.error('3D scene failed to start:', e);
+    Object.assign(window.SCENE, { goTo() {}, setLabels() {}, setViewOffset() {}, setQuality() {} });
+  }
   const start = Math.max(0, Math.min(S.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-  go(start, true);
-  if (/nogl/.test(location.href)) $('loading').style.display = 'none';
+  try { go(start, true); } catch (e) { console.error(e); }
+  if (/nogl|still/.test(location.href)) $('loading').style.display = 'none';
   setTimeout(() => $('loading').classList.add('done'), 600);
 })();

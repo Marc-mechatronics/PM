@@ -2,21 +2,21 @@
    NileFresh · Team 1 (Scope) · slide content
    -------------------------------------------------------------------------
    EDIT THE TEAM LIST BELOW: put each presenter's name and code.
-   Order = speaking order. Mark is presenter 1.
+   Order = speaking order. Marc is presenter 1.
 
    Slides are written to be READ FROM THE BACK OF A ROOM: few words, big text.
    The detail that does not fit on screen is in each slide's `notes`
    (press N while presenting to see them).
    ========================================================================= */
 window.TEAM = [
-  { name: 'Mark',        code: '' },
-  { name: 'Presenter 2', code: '' },
-  { name: 'Presenter 3', code: '' },
-  { name: 'Presenter 4', code: '' },
-  { name: 'Presenter 5', code: '' },
-  { name: 'Presenter 6', code: '' },
-  { name: 'Presenter 7', code: '' },
-  { name: 'Presenter 8', code: '' },
+  { name: 'Marc Emad',                   code: '922230075' },
+  { name: 'Ahmed Hossam Abdelaziz',      code: '922240012' },
+  { name: 'Ahmed Mohamed Ahmed Mohamed', code: '922240027' },
+  { name: 'Ahmed Mohamed Sobhy Mostafa', code: '922240031' },
+  { name: 'Ahmed Emad Eldin Mohamed',    code: '922240024' },
+  { name: 'Ahmed Abdelfattah Sayed',     code: '922240020' },
+  { name: 'Ahmed Osama Ahmed',           code: '922240006' },
+  { name: 'Presenter 8',                 code: '' },
 ];
 
 window.COURSE = {
@@ -42,7 +42,7 @@ window.SLIDES = [
   cam: { p: [-140000, 1750000, 1650000], t: [-140000, 0, 420000] }, orbit: 0.012,
   labels: ['eg_site'],
   body: '',
-  notes: 'Mark opens: name the course, the doctor, and that we are Team 1, the scope team.',
+  notes: 'Marc opens: name the course, the doctor, and that we are Team 1, the scope team.',
 },
 
 /* ================================================= 1 · MARK · PROJECT & LOCATION */
@@ -678,7 +678,7 @@ window.SLIDES = [
   <div class="rulebar">Do not change the scope: <b>send changes to Team 1.</b></div>
   ${LEC('Scope Management', 'The <b>scope baseline</b> = scope statement + WBS + WBS dictionary.')}
   `,
-  notes: 'Close the content and hand back to Mark, or go straight to the thank-you slide. What each team gets and builds: T2 gets 40 work packages, an 18-month target and long-lead machines, and builds durations, dependencies, network diagram, critical path, Gantt. T3 gets the machine list, area plan, operating needs and land price, and builds cost per package, budget and reserve, S-curve, earned value. T4 gets capacity, 40 machines and 20 h/day, and checks land size, staff per shift, suppliers, levelling. T5 gets product specs, D1 to D10 and regulators, and builds the quality plan, HACCP, test plans, audits. Each team starts from Part A.',
+  notes: 'Close the content and hand back to Marc, or go straight to the thank-you slide. What each team gets and builds: T2 gets 40 work packages, an 18-month target and long-lead machines, and builds durations, dependencies, network diagram, critical path, Gantt. T3 gets the machine list, area plan, operating needs and land price, and builds cost per package, budget and reserve, S-curve, earned value. T4 gets capacity, 40 machines and 20 h/day, and checks land size, staff per shift, suppliers, levelling. T5 gets product specs, D1 to D10 and regulators, and builds the quality plan, HACCP, test plans, audits. Each team starts from Part A.',
 },
 
 /* ------------------------------------------------------------------ CLOSING */

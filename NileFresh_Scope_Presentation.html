@@ -403,6 +403,17 @@ kbd { display: inline-block; min-width: 1.6rem; text-align: center; padding: 0 .
 
 body.ui-hidden #panel { transform: translateX(-110%); opacity: 0; }
 
+/* still mode: export frames for the PDF (no motion, no on-screen buttons, no loading screen) */
+body.still *, body.still *::before, body.still *::after { animation: none !important; transition: none !important; }
+body.still .nav, body.still #loading, body.still #handoff, body.still #notes, body.still #help, body.still #hero .hint { display: none !important; }
+body.still .ring .fg { stroke-dashoffset: 0 !important; }
+
+/* progress bar: only the current presenter shows a name (long names would overflow) */
+.seg { transition: flex .5s; } .seg.cur { flex: 4; }
+.seg .nm .nmn { font-style: normal; color: inherit; display: none; }
+.seg.cur .nm .nmn { display: inline; }
+.seg.cur .nm { justify-content: flex-start; }
+
 </style>
 </head>
 <body>
@@ -463,21 +474,21 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    NileFresh · Team 1 (Scope) · slide content
    -------------------------------------------------------------------------
    EDIT THE TEAM LIST BELOW: put each presenter's name and code.
-   Order = speaking order. Mark is presenter 1.
+   Order = speaking order. Marc is presenter 1.
 
    Slides are written to be READ FROM THE BACK OF A ROOM: few words, big text.
    The detail that does not fit on screen is in each slide's `notes`
    (press N while presenting to see them).
    ========================================================================= */
 window.TEAM = [
-  { name: 'Mark',        code: '' },
-  { name: 'Presenter 2', code: '' },
-  { name: 'Presenter 3', code: '' },
-  { name: 'Presenter 4', code: '' },
-  { name: 'Presenter 5', code: '' },
-  { name: 'Presenter 6', code: '' },
-  { name: 'Presenter 7', code: '' },
-  { name: 'Presenter 8', code: '' },
+  { name: 'Marc Emad',                   code: '922230075' },
+  { name: 'Ahmed Hossam Abdelaziz',      code: '922240012' },
+  { name: 'Ahmed Mohamed Ahmed Mohamed', code: '922240027' },
+  { name: 'Ahmed Mohamed Sobhy Mostafa', code: '922240031' },
+  { name: 'Ahmed Emad Eldin Mohamed',    code: '922240024' },
+  { name: 'Ahmed Abdelfattah Sayed',     code: '922240020' },
+  { name: 'Ahmed Osama Ahmed',           code: '922240006' },
+  { name: 'Presenter 8',                 code: '' },
 ];
 
 window.COURSE = {
@@ -503,7 +514,7 @@ window.SLIDES = [
   cam: { p: [-140000, 1750000, 1650000], t: [-140000, 0, 420000] }, orbit: 0.012,
   labels: ['eg_site'],
   body: '',
-  notes: 'Mark opens: name the course, the doctor, and that we are Team 1, the scope team.',
+  notes: 'Marc opens: name the course, the doctor, and that we are Team 1, the scope team.',
 },
 
 /* ================================================= 1 · MARK · PROJECT & LOCATION */
@@ -1139,7 +1150,7 @@ window.SLIDES = [
   <div class="rulebar">Do not change the scope: <b>send changes to Team 1.</b></div>
   ${LEC('Scope Management', 'The <b>scope baseline</b> = scope statement + WBS + WBS dictionary.')}
   `,
-  notes: 'Close the content and hand back to Mark, or go straight to the thank-you slide. What each team gets and builds: T2 gets 40 work packages, an 18-month target and long-lead machines, and builds durations, dependencies, network diagram, critical path, Gantt. T3 gets the machine list, area plan, operating needs and land price, and builds cost per package, budget and reserve, S-curve, earned value. T4 gets capacity, 40 machines and 20 h/day, and checks land size, staff per shift, suppliers, levelling. T5 gets product specs, D1 to D10 and regulators, and builds the quality plan, HACCP, test plans, audits. Each team starts from Part A.',
+  notes: 'Close the content and hand back to Marc, or go straight to the thank-you slide. What each team gets and builds: T2 gets 40 work packages, an 18-month target and long-lead machines, and builds durations, dependencies, network diagram, critical path, Gantt. T3 gets the machine list, area plan, operating needs and land price, and builds cost per package, budget and reserve, S-curve, earned value. T4 gets capacity, 40 machines and 20 h/day, and checks land size, staff per shift, suppliers, levelling. T5 gets product specs, D1 to D10 and regulators, and builds the quality plan, HACCP, test plans, audits. Each team starts from Part A.',
 },
 
 /* ------------------------------------------------------------------ CLOSING */
@@ -1160,6 +1171,8 @@ window.SLIDES = [
    ========================================================================= */
 (function () {
   const W = (window.SCENE = {});
+  const STILL_MODE = /still/.test(location.href);   // PDF export: snap everything, render a few frames, then stop
+  let stillAfter = 0, stillUntil = 1600;
   /* NileFresh brand palette: the same values as the :root tokens in style.css */
   const BRAND = 0x2cbfb7;                                  // Nile Teal (primary)
   const BRAND_DEEP = 0x11706c, BRAND_DEEP_CSS = '#11706c'; // Deep Teal (signage, facade stripe)
@@ -1964,7 +1977,8 @@ window.SLIDES = [
     cam.from = { t: cam.t.clone(), r: cam.r, th: cam.th, ph: cam.ph };
     cam.to = s;
     const lr = Math.abs(Math.log(s.r / cam.r));
-    cam.dur = instant ? 0.0001 : clamp(2.0 + lr * 0.5, 2.0, 6.0);
+    if (STILL_MODE) { stillUntil = performance.now() + 1600; stillAfter = 0; W.stillDone = false; }
+    cam.dur = (instant || STILL_MODE) ? 0.0001 : clamp(2.0 + lr * 0.5, 2.0, 6.0);
     cam.k = 0; cam.orbit = slide.orbit || 0;
     // flags
     W.flags.xray = slide.xray || 0;
@@ -1997,7 +2011,7 @@ window.SLIDES = [
     camera.position.set(cam.t.x + r * Math.sin(ph) * Math.sin(th), cam.t.y + r * Math.cos(ph), cam.t.z + r * Math.sin(ph) * Math.cos(th));
     camera.lookAt(cam.t);
     camera.near = clamp(r * 0.004, 0.08, 2000); camera.far = r * 60 + 5e6;
-    cam.viewOffset = lerp(cam.viewOffset, cam.viewOffsetTarget, 1 - Math.pow(0.02, dt));
+    cam.viewOffset = STILL_MODE ? cam.viewOffsetTarget : lerp(cam.viewOffset, cam.viewOffsetTarget, 1 - Math.pow(0.02, dt));
     const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
     camera.setViewOffset(w, h, -cam.viewOffset, 0, w, h);
     camera.updateProjectionMatrix();
@@ -2042,18 +2056,20 @@ window.SLIDES = [
 
   const colLow = new THREE.Color(NIGHT_LOW), colHigh = new THREE.Color(NIGHT_HIGH), fogC = new THREE.Color();
   W.init = function (canvas, layer) {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, logarithmicDepthBuffer: true, powerPreference: 'default' });
+    const STILL = /still/.test(location.href);   // PDF/video export: quality over speed
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: STILL, alpha: true, logarithmicDepthBuffer: true, powerPreference: 'default' });
+    if (STILL) { Q[0].pr = Math.min(2, window.devicePixelRatio || 1); qAuto = false; }
     renderer.setPixelRatio(Q[0].pr);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = STILL ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     scene = new THREE.Scene();
     scene.fog = new THREE.Fog(NIGHT_LOW, 100, 1000);
     camera = new THREE.PerspectiveCamera(40, 1, 0.5, 1e7);
     initMats(); buildEnv();
     scene.add(new THREE.HemisphereLight(0xc6dfe6, 0x3d3b34, 0.75));
     sun = new THREE.DirectionalLight(0xfff0de, 2.6); sun.position.set(140, 220, 110);
-    sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    sun.castShadow = true; sun.shadow.mapSize.set(STILL ? 4096 : 1024, STILL ? 4096 : 1024);
     Object.assign(sun.shadow.camera, { left: -140, right: 140, top: 110, bottom: -110, near: 10, far: 600 });
     sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
     scene.add(sun, sun.target);
@@ -2093,6 +2109,7 @@ window.SLIDES = [
   const F = { xray: 0, f4: 0, floors: 0, routes: 0, pulses: 0 };
   function loop(now) {
     requestAnimationFrame(loop);
+    if (STILL_MODE && now > stillUntil && ++stillAfter > 4) { W.stillDone = true; return; }   // still frame is final: stop drawing
     if (now - lastT < 28) return;                    // cap at ~30 fps
     if (qAuto && lastT && now - lastT < 400) {       // ignore the first slow frames while shaders compile
       if (++seen > 20) { slow += (now - lastT > 46) ? 1 : -0.25; slow = Math.max(0, slow); if (slow > 12 && qIdx < Q.length - 1) { applyQ(qIdx + 1); slow = 0; seen = 0; } }
@@ -2100,7 +2117,7 @@ window.SLIDES = [
     lastT = now;
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     const r = updateCamera(dt, t);
-    const a = 1 - Math.pow(0.05, dt);
+    const a = STILL_MODE ? 1 : 1 - Math.pow(0.05, dt);
     F.xray = lerp(F.xray, W.flags.xray, a);
     F.f4 = lerp(F.f4, W.flags.f4 ? 1 : 0, a);
     F.floors = lerp(F.floors, W.flags.floors ? 1 : 0, a);
@@ -2173,13 +2190,16 @@ window.SLIDES = [
   $('uniName').textContent = C.university; $('uniSub').textContent = `${C.subject} · ${C.doctor}`;
   const LOGO = window.UNI_LOGO || '';
   if (LOGO) $('uniLogoSlot').innerHTML = `<img class="uni-logo" alt="${C.university}" src="${LOGO}">`;
+  /* still mode (#N,still): no animations, used to export the PDF / video frames */
+  const STILL = /still/.test(location.href);
+  if (STILL) document.body.classList.add('still');
   if (/nogl/.test(location.href)) Object.assign(window.SCENE, { init() {}, goTo() {}, setLabels() {}, setViewOffset() {}, setQuality() {} });
 
   /* progress bar */
   const prog = $('progress');
   const segs = T.map((m, i) => {
     const d = document.createElement('div'); d.className = 'seg'; d.style.setProperty('--c', COLORS[i]);
-    d.innerHTML = `<div class="bar"><i></i></div><div class="nm"><b>${i + 1} · ${m.name}</b><span>${SEC[i]}</span></div>`;
+    d.innerHTML = `<div class="bar"><i></i></div><div class="nm"><b>${i + 1}<em class="nmn"> · ${m.name}</em></b><span>${SEC[i]}</span></div>`;
     d.onclick = () => go(S.findIndex((s) => s.p === i));
     prog.appendChild(d); return d;
   });
@@ -2249,7 +2269,7 @@ window.SLIDES = [
     const ac = BRAND;
     root.style.setProperty('--ac', ac); root.style.setProperty('--ac2', ac + '2e');
     $('counter').textContent = `${i + 1} / ${S.length}`;
-    history.replaceState(null, '', '#' + (i + 1));
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { /* not allowed inside an embedded iframe (e.g. Streamlit): fine */ }
 
     const hero = $('hero'), panel = $('panel');
     if (s.hero) {
@@ -2269,8 +2289,8 @@ window.SLIDES = [
       $('pBody').querySelectorAll('.chain span').forEach((el, k) => el.style.setProperty('--i', k));
       requestAnimationFrame(() => { fitPanel(); setTimeout(fitPanel, 750); });
       $('pBody').querySelectorAll('[data-count]').forEach((el) => { el.dataset.final = el.textContent; });
-      $('pBody').querySelectorAll('[data-count]').forEach(countUp);
-      const hrs = $('hrs'); if (hrs) { const t0 = performance.now(); const tick = (now) => { const k = Math.min(1, (now - t0 - 400) / 3000); hrs.textContent = Math.max(0, Math.round(72 * Math.max(0, k))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+      if (!STILL) $('pBody').querySelectorAll('[data-count]').forEach(countUp);
+      const hrs = $('hrs'); if (hrs && !STILL) { const t0 = performance.now(); const tick = (now) => { const k = Math.min(1, (now - t0 - 400) / 3000); hrs.textContent = Math.max(0, Math.round(72 * Math.max(0, k))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
       // handoff card when a new presenter starts (going forward)
       if (!instant && prev && prev.p !== s.p && S.indexOf(prev) < i) handoff(s.p);
     }
@@ -2317,10 +2337,15 @@ window.SLIDES = [
   window.addEventListener('resize', () => { if (cur >= 0 && !S[cur].hero) fitPanel(); updateOffset(); });
 
   /* boot */
-  SCENE.init($('stage'), $('labels'));
+  // Never leave the loading screen stuck: if the 3D cannot start (no WebGL, blocked iframe...), the slides still work.
+  try { SCENE.init($('stage'), $('labels')); }
+  catch (e) {
+    console.error('3D scene failed to start:', e);
+    Object.assign(window.SCENE, { goTo() {}, setLabels() {}, setViewOffset() {}, setQuality() {} });
+  }
   const start = Math.max(0, Math.min(S.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-  go(start, true);
-  if (/nogl/.test(location.href)) $('loading').style.display = 'none';
+  try { go(start, true); } catch (e) { console.error(e); }
+  if (/nogl|still/.test(location.href)) $('loading').style.display = 'none';
   setTimeout(() => $('loading').classList.add('done'), 600);
 })();
 

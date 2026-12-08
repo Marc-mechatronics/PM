@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 # The course scope PDF is the team's own document; not published by default.
 Project Scope*.pdf
+presentation/export_frames/

@@ -4,6 +4,8 @@
    ========================================================================= */
 (function () {
   const W = (window.SCENE = {});
+  const STILL_MODE = /still/.test(location.href);   // PDF export: snap everything, render a few frames, then stop
+  let stillAfter = 0, stillUntil = 1600;
   /* NileFresh brand palette: the same values as the :root tokens in style.css */
   const BRAND = 0x2cbfb7;                                  // Nile Teal (primary)
   const BRAND_DEEP = 0x11706c, BRAND_DEEP_CSS = '#11706c'; // Deep Teal (signage, facade stripe)
@@ -808,7 +810,8 @@
     cam.from = { t: cam.t.clone(), r: cam.r, th: cam.th, ph: cam.ph };
     cam.to = s;
     const lr = Math.abs(Math.log(s.r / cam.r));
-    cam.dur = instant ? 0.0001 : clamp(2.0 + lr * 0.5, 2.0, 6.0);
+    if (STILL_MODE) { stillUntil = performance.now() + 1600; stillAfter = 0; W.stillDone = false; }
+    cam.dur = (instant || STILL_MODE) ? 0.0001 : clamp(2.0 + lr * 0.5, 2.0, 6.0);
     cam.k = 0; cam.orbit = slide.orbit || 0;
     // flags
     W.flags.xray = slide.xray || 0;
@@ -841,7 +844,7 @@
     camera.position.set(cam.t.x + r * Math.sin(ph) * Math.sin(th), cam.t.y + r * Math.cos(ph), cam.t.z + r * Math.sin(ph) * Math.cos(th));
     camera.lookAt(cam.t);
     camera.near = clamp(r * 0.004, 0.08, 2000); camera.far = r * 60 + 5e6;
-    cam.viewOffset = lerp(cam.viewOffset, cam.viewOffsetTarget, 1 - Math.pow(0.02, dt));
+    cam.viewOffset = STILL_MODE ? cam.viewOffsetTarget : lerp(cam.viewOffset, cam.viewOffsetTarget, 1 - Math.pow(0.02, dt));
     const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
     camera.setViewOffset(w, h, -cam.viewOffset, 0, w, h);
     camera.updateProjectionMatrix();
@@ -886,18 +889,20 @@
 
   const colLow = new THREE.Color(NIGHT_LOW), colHigh = new THREE.Color(NIGHT_HIGH), fogC = new THREE.Color();
   W.init = function (canvas, layer) {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, logarithmicDepthBuffer: true, powerPreference: 'default' });
+    const STILL = /still/.test(location.href);   // PDF/video export: quality over speed
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: STILL, alpha: true, logarithmicDepthBuffer: true, powerPreference: 'default' });
+    if (STILL) { Q[0].pr = Math.min(2, window.devicePixelRatio || 1); qAuto = false; }
     renderer.setPixelRatio(Q[0].pr);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = STILL ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     scene = new THREE.Scene();
     scene.fog = new THREE.Fog(NIGHT_LOW, 100, 1000);
     camera = new THREE.PerspectiveCamera(40, 1, 0.5, 1e7);
     initMats(); buildEnv();
     scene.add(new THREE.HemisphereLight(0xc6dfe6, 0x3d3b34, 0.75));
     sun = new THREE.DirectionalLight(0xfff0de, 2.6); sun.position.set(140, 220, 110);
-    sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    sun.castShadow = true; sun.shadow.mapSize.set(STILL ? 4096 : 1024, STILL ? 4096 : 1024);
     Object.assign(sun.shadow.camera, { left: -140, right: 140, top: 110, bottom: -110, near: 10, far: 600 });
     sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
     scene.add(sun, sun.target);
@@ -937,6 +942,7 @@
   const F = { xray: 0, f4: 0, floors: 0, routes: 0, pulses: 0 };
   function loop(now) {
     requestAnimationFrame(loop);
+    if (STILL_MODE && now > stillUntil && ++stillAfter > 4) { W.stillDone = true; return; }   // still frame is final: stop drawing
     if (now - lastT < 28) return;                    // cap at ~30 fps
     if (qAuto && lastT && now - lastT < 400) {       // ignore the first slow frames while shaders compile
       if (++seen > 20) { slow += (now - lastT > 46) ? 1 : -0.25; slow = Math.max(0, slow); if (slow > 12 && qIdx < Q.length - 1) { applyQ(qIdx + 1); slow = 0; seen = 0; } }
@@ -944,7 +950,7 @@
     lastT = now;
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     const r = updateCamera(dt, t);
-    const a = 1 - Math.pow(0.05, dt);
+    const a = STILL_MODE ? 1 : 1 - Math.pow(0.05, dt);
     F.xray = lerp(F.xray, W.flags.xray, a);
     F.f4 = lerp(F.f4, W.flags.f4 ? 1 : 0, a);
     F.floors = lerp(F.floors, W.flags.floors ? 1 : 0, a);

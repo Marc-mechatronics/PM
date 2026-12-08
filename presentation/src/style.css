@@ -394,3 +394,14 @@ kbd { display: inline-block; min-width: 1.6rem; text-align: center; padding: 0 .
 .ld-logo b { position: absolute; right: 0; bottom: 0; width: 1.9rem; height: 1.9rem; background: var(--accent); border-radius: 50%; }
 
 body.ui-hidden #panel { transform: translateX(-110%); opacity: 0; }
+
+/* still mode: export frames for the PDF (no motion, no on-screen buttons, no loading screen) */
+body.still *, body.still *::before, body.still *::after { animation: none !important; transition: none !important; }
+body.still .nav, body.still #loading, body.still #handoff, body.still #notes, body.still #help, body.still #hero .hint { display: none !important; }
+body.still .ring .fg { stroke-dashoffset: 0 !important; }
+
+/* progress bar: only the current presenter shows a name (long names would overflow) */
+.seg { transition: flex .5s; } .seg.cur { flex: 4; }
+.seg .nm .nmn { font-style: normal; color: inherit; display: none; }
+.seg.cur .nm .nmn { display: inline; }
+.seg.cur .nm { justify-content: flex-start; }
