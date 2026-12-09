@@ -13,7 +13,7 @@ HTML = ROOT / 'NileFresh_Scope_Presentation.html'
 OUT = ROOT / 'NileFresh_Scope_Presentation.pdf'
 FRAMES = ROOT / 'presentation' / 'export_frames'
 W, H, SCALE = 1920, 1080, 1.25
-N = 33
+N = 31
 
 FRAMES.mkdir(exist_ok=True)
 with sync_playwright() as pw:
