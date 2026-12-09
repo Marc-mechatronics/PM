@@ -1,0 +1,173 @@
+NileFresh · Team 1 (Scope) — Presenter Guide
+
+1. Marc Emad — Project & Goals
+إنت هتتكلم في 6 نقط، كل نقطة = slide:
+1) Slide 1 — Title
+   على الشاشة: NileFresh · Team 1 · Scope، اسم الجامعة والمادة.
+   قول: قدّم نفسك والفريق: "إحنا Team 1، فريق الـ Scope في مادة Project Management مع Dr. Nariman. المشروع اسمه NileFresh."
+2) Slide 2 — One factory. Two products. Zero manual handling.
+   على الشاشة: Client: NileFresh Foods · UHT milk & juice · Intake → robot palletiser · Tetra Pak · ABB. وتحتهم: المشروع Starts لما الـ board يوافق على الـ scope وEnds بعد نجاح الـ 72-hour test.
+   قول: الـ project مؤقت وبيطلّع حاجة unique (من Lecture 1). إحنا بنبني المصنع ونسلّمه، مش بنشغّله: ده حدود المشروع.
+3) Slide 3 — Four parties, four definitions of success
+   على الشاشة: 4 أطراف: NileFresh board · Team & suppliers · Regulators · The public، وتحت كل واحد معنى النجاح عنده.
+   قول: كل طرف شايف النجاح بشكل مختلف: الـ board عايز on time, on budget، المورّدين عايزين clear scope، والجهات عايزة safe food. الـ scope الواضح بيقلل الخلاف بينهم.
+4) Slide 4 — Where: 10th of Ramadan City
+   على الشاشة: خريطة، و55 km القاهرة · 70 km Ismailia · 120 km Ain Sokhna · مزارع Sharqia جنبنا. تحت: 35,000 m² أرض و16,700 m² مبني.
+   قول: مدينة صناعية على طريق القاهرة–الإسماعيلية: قريبة من السوق الكبير (القاهرة) ومن الموانئ ومن اللبن والبرتقال (الشرقية).
+5) Slide 5 — We scored the alternatives
+   على الشاشة: جدول weighted scoring: 6 معايير وأوزانها، و4 مدن. الإجمالي: 10th of Ramadan 83 · 6th of Oct. 74.8 · Sadat 68.3 · Sokhna 58.8.
+   قول: اشرح صف واحد، وبعدها الإجمالي: الأوزان بتتجمع 100%، بنضرب كل درجة في وزنها ونجمع. الأعلى كسب (83). ده tool من محاضرة الـ Scope Management.
+6) Slide 6 — Six goals that define success
+   على الشاشة: 6 أرقام: 460,000 carton/day · ≥ 85% OEE · 0 non-sterile · 0 manual handling · NFSA licence · On plan time & cost.
+   قول: كل هدف رقم ينفع يتقاس (measurable، من محاضرة الـ MBO). بعد كده سلّم لـ Ahmed Hossam: "إزاي بنتحكم في الـ scope؟"
+الكلمات:
+  - Weighted scoring = أوزان تتجمع 100%، تضرب وتجمع، الأعلى يكسب
+  - OEE = كفاءة الماكينات الفعلية
+  - NFSA = هيئة سلامة الغذاء
+  - Stakeholders = الأطراف أصحاب المصلحة
+  - Project = مؤقت وبيطلّع حاجة unique
+  - Measurable goals = أهداف كلها أرقام
+
+2. Ahmed Hossam Abdelaziz — Scope Management & Capacity
+إنت هتتكلم في 4 نقط، كل نقطة = slide:
+1) Slide 7 — All the work, and only the work
+   على الشاشة: مثلث: TIME · T2 وCOST · T3 وQUALITY · T5 والـ SCOPE في النص. 3 نقط: Scope creep · Gold plating · بنقول no لأي شغل بره الـ charter.
+   قول: الـ scope هو أول ضلع: غيّر ضلع والتانيين يتحركوا (triple constraint). Scope creep = الشغل يكبر والوقت والفلوس لأ. Gold plating = إضافات محدش طلبها.
+2) Slide 8 — How we used the six scope processes
+   على الشاشة: 6 مربعات: 1 Plan scope · 2 Collect requirements · 3 Define scope · 4 Create WBS · 5 Verify scope · 6 Control scope. وتحتهم: Product scope وProject scope.
+   قول: عدّي على الـ 6 بسرعة واربط كل واحد بمكانه في الـ document (مثلاً WBS = 10 tasks, 40 packages). الـ product scope = المنتج نفسه، والـ project scope = الشغل اللي بيوصّلنا له.
+3) Slide 9 — Four products, no fridge needed
+   على الشاشة: 4 منتجات: Milk 3.0% · 1 L · 6 months · Milk 1.5% · 1 L · 6 months · Orange juice · 1 L, 200 ml · 9 months · Mango juice · 1 L, 200 ml · 9 months.
+   قول: ده الـ product scope: نسبة الدهون والحجم والـ shelf life. العلبة Tetra Brik Aseptic معقّمة، فالمنتج بيتخزن في درجة حرارة الغرفة من غير تلاجة.
+4) Slide 10 — The fillers set the speed: 460,000 a day
+   على الشاشة: جدول: F1 milk 1 L: 7,000/h · F2 juice 1 L: 7,000/h · F3 juice 200 ml: 9,000/h. الإجمالي 23,000/h = 460,000/day، وعند 85% 391,000. وتحت: 277 tonnes/day · 117 M cartons/year.
+   قول: الـ fillers أبطأ حلقة في الخط، فهم اللي بيحدّدوا سرعة المصنع كله. 23,000/h × 20 h في اليوم = 460,000. بعد كده سلّم لـ Ahmed Mohamed Ahmed: "إزاي الرقم ده بيتحول لخطوط إنتاج؟"
+الكلمات:
+  - Triple constraint = Time · Cost · Quality: غيّر ضلع التانيين يتحركوا
+  - Scope creep = شغل زيادة داخل من غير تحكم
+  - Gold plating = إضافات محدش طلبها
+  - Product scope = المنتج نفسه
+  - Project scope = الشغل اللي بيوصّلنا للمنتج
+  - Filler = ماكينة التعبئة
+
+3. Ahmed Mohamed Ahmed Mohamed — Production Line
+إنت هتتكلم في 4 نقط، كل نقطة = slide:
+1) Slide 11 — From the whiteboard to two process lines
+   على الشاشة: شريط: Processing → Filling → Tetra Pak. 3 مربعات: Milk line (reception → UHT → aseptic tank → F1) · Juice line (blend → pasteurise → aseptic tank → F2 + F3) · Shared packing.
+   قول: كل منتج بيحدد عمليته (product analysis): اللبن محتاج UHT والعصير pasteurise. فعندنا خطين، وبيتقابلوا في الـ shared packing بس. أشّر على الـ particles: أبيض = لبن، أخضر = عصير.
+2) Slide 12 — The milk line: from tanker to F1
+   على الشاشة: 5 خطوات: Reception · Standardise & homogenise · UHT 137 °C for 4 s · Aseptic tank · Filler F1. وتحت: 8,000 L/h UHT · 123,000 L raw milk/day.
+   قول: من التانكر للـ filler. الـ UHT = 137 °C لمدة 4 s: ده اللي بيخلّي اللبن يعيش 6 شهور من غير تلاجة. الـ aseptic tank buffer معقّم قبل التعبئة.
+3) Slide 13 — The juice line: one tank, two fillers
+   على الشاشة: 5 خطوات: Dissolve & blend · Deaerate · Pasteurise · Aseptic tank · F2 + F3. وتحت: 10,000 L/h pasteuriser · 2 flavours: orange · mango.
+   قول: العصير high-acid فالـ pasteurise يكفي. الـ deaerate بيشفط الهوا. والمميز: تانك aseptic واحد بيغذّي filler 1 لتر وfiller 200 ml مع بعض.
+4) Slide 14 — Milk and juice never share a pipe
+   على الشاشة: قاعدة: LOW-ACID Milk ✕ HIGH-ACID Juice. وتحتها: One palletising robot · One ambient warehouse · CIP stations.
+   قول: اللبن والعصير ماينفعش يتشاركوا مواسير (food safety)، بيتقابلوا بعد ما العلبة تتقفل. الـ CIP بينضّف المواسير من غير فكّها. ده constraint في الـ scope statement. سلّم لـ Ahmed Mohamed Sobhy: "تعالوا ندخل المصنع."
+الكلمات:
+  - UHT = تسخين عالي جداً بيعقّم اللبن
+  - Pasteurise = تسخين أخف، يكفي للعصير
+  - Homogenise = تكسير الدهون لقطرات صغيرة
+  - Aseptic tank = تانك معقّم buffer قبل التعبئة
+  - CIP = Clean-In-Place: تنضيف المواسير من غير فكّها
+  - Low / High acid = اللبن low-acid، العصير high-acid
+
+4. Ahmed Mohamed Sobhy Mostafa — Machinery · Zones 1–3
+إنت هتتكلم في 4 نقط، كل نقطة = slide:
+1) Slide 15 — ≈ 40 machines · 6 zones · 1 control system
+   على الشاشة: 6 zones: 1 Raw material intake · 2 Processing · 3 Aseptic storage & cleaning · 4 Filling · 5 End of line & robots · 6 Utilities. وتحتهم: كل ماكينة فيها sensors وactuators متوصلين بـ PLC وواحد SCADA.
+   قول: قسّمنا المصنع لـ 6 zones بترتيب رحلة المنتج (decomposition). أشّر على كل zone من الشمال لليمين. كل zone بتتحول لـ work packages في الـ WBS.
+2) Slide 16 — Zone 1 · Raw material intake
+   على الشاشة: جدول: Tanker unloading pump: flow meter · VFD motor · Plate cooler: PT100 · control valve · Raw milk silos ×3: radar level · agitator · Juice mixing tanks ×2: load cells · Brix sensor. تحت: WBS 6.1 → D4.
+   قول: لكل ماكينة قول وظيفتها وsensor واحد وactuator واحد: الطلمبة بتشفط اللبن، المبرّد بيبرّده، الـ silos بتخزّنه، وتانكات الخلط بتذوّب الـ concentrate. بتتقبل بـ SAT.
+3) Slide 17 — Zone 2 · Processing
+   على الشاشة: جدول: Separator · Homogeniser · UHT unit (137 °C, 4 s) · Deaerator · Pasteuriser، وجنب كل واحد وظيفته. تحت: WBS 6.2 → D4.
+   قول: ده قلب المعالجة: الـ separator بيضبط الدهون، الـ homogeniser بيكسّرها، الـ UHT بيعقّم، والـ deaerator والـ pasteuriser للعصير. لو اللبن ماوصلش 137 °C الـ valve بيرجّعه.
+4) Slide 18 — Zone 3 · Aseptic storage & cleaning
+   على الشاشة: جدول: Aseptic tanks ×2 · CIP stations ×2. نقطتين: Why a buffer? وCIP = Clean-In-Place. تحت: WBS 6.3 → D4.
+   قول: الـ buffer معمول عشان لو الـ filler وقف المنتج يفضل معقّم. والـ CIP بينضّف المواسير من غير فكّها وفي sensor بيأكّد الشطف. سلّم لـ Ahmed Emad Eldin: "بعد التخزين تيجي التعبئة."
+الكلمات:
+  - Sensor = بيقيس: flow meter · PT100 · radar level · load cell
+  - Actuator = بينفّذ: valve · pump · VFD motor
+  - PLC = الكمبيوتر الصناعي لكل ماكينة
+  - SCADA = شاشة مراقبة وتحكم للمصنع كله
+  - SAT = Site Acceptance Test: اختبار الاستلام في الموقع
+  - Decomposition = تقسيم المشروع لأجزاء أصغر
+
+5. Ahmed Emad Eldin Mohamed — Machinery · Zones 4–6 & Control
+إنت هتتكلم في 4 نقط، كل نقطة = slide:
+1) Slide 19 — Zone 4 · Filling: 23,000 cartons an hour
+   على الشاشة: جدول: F1 A3/Flex milk 1 L 7,000/h · F2 A3/Flex juice 1 L 7,000/h · F3 A3/Compact Flex juice 200 ml 9,000/h · Caps · straws · accumulators. تحت: WBS 7.1–7.3 → D5.
+   قول: كل filler بيعقّم الورق ويطويه ويملّاه ويقفله (sterilise · fold · fill · seal). ده أغلى جزء في المصنع وهو اللي بيحدد الـ capacity. الـ D5 بيتقبل لما يشتغل بالسرعة المقررة 4 ساعات.
+2) Slide 20 — Zone 5 · One robot stacks everything
+   على الشاشة: 4 نقط: Packers · Checkweigher + camera · ABB IRB 660 · 3 AGVs. ومربع: Needed 770 cycles/h · Robot limit 1,570 · 49% used.
+   قول: الكراتين بتتحط في صناديق، الـ checkweigher بيرفض الغلط، والـ robot بيرصّها على pallets والـ AGVs بتنقلها للمخزن. ليه robot واحد كفاية؟ لأن المطلوب 770 والحد 1,570، يعني 49% بس.
+3) Slide 21 — Zone 6 · Utilities keep everything alive
+   على الشاشة: 6 مربعات: Steam boiler · Chiller · Air compressors · Water treatment · Wastewater plant 480 m³/day · Backup generator. تحت: WBS 4.3 · 5.2 → D3.
+   قول: من غير الـ utilities مفيش مصنع: البخار للـ UHT والـ CIP، والهوا المضغوط للـ valves، والـ generator بيحمي المناطق المعقّمة.
+4) Slide 22 — Five levels link every sensor to the business
+   على الشاشة: هرم: Level 4 ERP · Level 3 MES · Level 2 SCADA & HMI · Level 1 PLCs · Level 0 Sensors & actuators. تحت: WBS 9.1–9.4 → D7.
+   قول: ابدأ من تحت: الـ sensors بتقيس، الـ PLCs بتتحكم، الـ SCADA بيراقب، الـ MES بيحسب الـ OEE والـ traceability، والـ ERP للطلبات. سلّم لـ Ahmed Abdelfattah: "المصنع جوّه، تعالوا نشوف الأرض."
+الكلمات:
+  - Checkweigher = ميزان بيرفض الكراتين الغلط
+  - AGV = Automated Guided Vehicle: عربية بدون سواق
+  - Utilities = بخار، مياه مبرّدة، هوا مضغوط، مياه
+  - HMI = شاشة المشغّل
+  - MES = بيحسب OEE وبيسجّل كل batch (traceability)
+  - ERP = الطلبات والمخزون
+
+6. Ahmed Abdelfattah Sayed — Site, Area & Permits
+إنت هتتكلم في 4 نقط، كل نقطة = slide:
+1) Slide 23 — 35,000 m² of land, half of it built
+   على الشاشة: 4 نقط: Production hall في النص · Utilities ورا · Admin & workers قدّام · Reserved space for a 4th filler. وأرقام: 35,000 m² · 16,700 m² · 48%.
+   قول: الـ layout ماشي مع المنتج: الشاحنات تدخل من الشمال والـ pallets تخرج يمين. الـ admin قدّام وبعيد عن الشاحنات. فاضل مكان محجوز لـ 4th filler مش داخل في الـ scope.
+2) Slide 24 — Where the 16,700 m² goes
+   على الشاشة: أعمدة: Production hall 6,500 · Warehouse 3,000 · Raw & packaging store 2,000 · Utilities 1,500 · Wastewater 1,000 · Admin 1,000 · Workers 700 · Gate & parking 600 · Quality lab 400.
+   قول: ابدأ بالأكبر (hall) وبعدها الـ warehouse. قول إنه preliminary estimate مبني على assumptions وأرقام مصنع حقيقي للإيجار في العاشر، وهنحدّثه لما الـ layout يتعتمد.
+3) Slide 25 — What the plant needs every day
+   على الشاشة: 4 أرقام: 30,600 kWh/day Electricity · 97,000 kWh/day Boiler heat · 650 m³/day Water · 480 m³/day Wastewater.
+   قول: احتياجات التشغيل اليومية من benchmarks منشورة لمصانع ألبان. أرقام مبدئية، وTeam 3 هي اللي هتسعّرها.
+4) Slide 26 — Nine steps to a legal factory
+   على الشاشة: 9 خطوات: Land & company · Design files · Building permit · Environment · Fire safety · Industrial licence · Occupancy · Food licence NFSA · Power & water. و3 قوانين: Law 1/2017 · Res. 412/2019 · Dec. 16/2022.
+   قول: من غير الخطوة 8 (Food licence · NFSA) مفيش علبة تتباع. وDec. 16/2022 بيطلب traceability وده سبب الـ MES. سلّم لـ Ahmed Osama: "كل ده ممكن يكبر، فإيه جوه الـ scope وإيه بره؟"
+الكلمات:
+  - Built-up area = المساحة المبنية
+  - Layout = ترتيب المباني على الأرض
+  - Assumption = افتراض مسجّل في الـ scope statement
+  - Preliminary estimate = تقدير مبدئي
+  - Benchmark = أرقام منشورة لمصانع ألبان مشابهة
+  - NFSA licence = رخصة بيع الأغذية
+
+7. Ahmed Osama Ahmed — Scope Statement & WBS
+إنت هتتكلم في 4 نقط، كل نقطة = slide:
+1) Slide 27 — In scope, and just as important, out of scope
+   على الشاشة: عمودين: In scope: design & layout · buildings & permits · all machines · testing & training · robot cell. Out of scope: farms · trucks, sales & marketing · other products · 4th filler (space only) · running the plant.
+   قول: الـ scope statement بيقول إيه جوه وإيه بره. الـ exclusions بتحمي المشروع من scope creep وgold plating: عشان كده بنقول no للـ 4th filler.
+2) Slide 28 — 10 tasks · 40 work packages
+   على الشاشة: شجرة الـ WBS: الجذر NileFresh Automated Plant و10 tasks (6 لـ 9 ملوّنين: الماكينات). وتحتهم: send changes to Team 1.
+   قول: الـ WBS هو الأساس: لو الحاجة مش فيه مش هنعملها. الـ scope baseline = scope statement + WBS + WBS dictionary، وكل الـ teams بعدنا بتبدأ منه.
+3) Slide 29 — Ten deliverables, each with a proof
+   على الشاشة: جدول: D1 Plant design → D2 Permits → D3 Buildings → D4 Process machines → D5 Filling → D6 Robotics → D7 Control → D8 Trained staff → D9 Final test → D10 Handover file. وعمود Accepted when.
+   قول: اقرا 2 أو 3 صفوف بس. كل deliverable له acceptance criteria (إثبات قبول)، وده الـ Verify Scope من المحاضرة: inspection.
+4) Slide 30 — The plant is accepted only after 72 hours
+   على الشاشة: ساعة 72 hours ومعاها: ≥ 85% OEE · 0 non-sterile · 100% safety functions pass. وسلسلة D1 → D9 ثم D10.
+   قول: ده خط نهاية المشروع: كل D1 لـ D9 لازم يتقبلوا، وبعدين العميل يمضي D10 (handover certificate). اختم واشكر الدكتورة: "Questions؟"
+الكلمات:
+  - Scope statement = وثيقة بتقول إيه جوه وإيه بره
+  - Exclusions = اللي بره الـ scope
+  - Work package = أصغر وحدة شغل في الـ WBS
+  - Deliverable = ناتج لازم يتسلّم ويتقبل
+  - Scope baseline = statement + WBS + dictionary
+  - Handover certificate = D10: العميل يمضي
+
+الكلمات اللي كل الفريق لازم يعرفها:
+  - Scope = اللي المشروع هيسلّمه وبس
+  - WBS = تقسيم الشغل: 10 tasks · 40 packages
+  - OEE = كفاءة الماكينات الفعلية، الهدف ≥ 85%
+  - UHT = 137 °C لمدة 4 s: لبن من غير تلاجة
+  - Filler = ماكينة تعبئة، 3 منهم = 460,000 / day
+  - CIP = تنضيف المواسير من غير فكّها
+  - PLC / SCADA = تحكم الماكينة / مراقبة المصنع
+  - NFSA = هيئة سلامة الغذاء، الرخصة لازم
+  - Deliverable = ناتج بإثبات قبول D1 → D10
+  - Scope creep = شغل زيادة داخل من غير تحكم
